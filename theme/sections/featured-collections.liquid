@@ -1,0 +1,30 @@
+<!-- AUTO-CONVERTED: create featured-collections section -->
+<section class="section-featured-collections">
+  <div class="wrapper">
+    <h2>{{ section.settings.heading }}</h2>
+    <div class="collections-grid">
+      {% for block in section.blocks %}
+        <div class="collection-block">
+          <a href="{{ block.settings.collection | link_to_collection }}">
+            <img src="{{ block.settings.image | img_url: '600x' }}" alt="{{ block.settings.alt }}">
+            <h3>{{ block.settings.title }}</h3>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name":"Featured collections",
+  "blocks":[
+    { "type":"collection","name":"Collection","settings":[
+      {"type":"collection","id":"collection","label":"Collection"},
+      {"type":"image_picker","id":"image","label":"Image"},
+      {"type":"text","id":"title","label":"Title","default":"Collection"}
+    ]}
+  ],
+  "max_blocks":4
+}
+{% endschema %}

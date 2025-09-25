@@ -1,0 +1,21 @@
+<!-- AUTO-CONVERTED: create best-sellers section -->
+<section class="section-best-sellers">
+  <div class="wrapper">
+    <h2>{{ section.settings.heading }}</h2>
+    <div class="best-sellers-grid">
+      <!-- Placeholder: merchants will connect collection in theme editor -->
+      {% for product in collections.best-sellers.products %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Best sellers",
+  "settings":[
+    { "type":"text","id":"heading","label":"Heading","default":"Best sellers" }
+  ]
+}
+{% endschema %}
